@@ -1,10 +1,29 @@
-# 404 Engine
+# 404 Engine — V100 / Volta Port (`strata-404-volta`)
 
-**Qwen 4 35B at 404 tokens per second and more, on two Tesla P100 cards from 2016.**
+**Qwen 4 35B at 404 tokens per second and more — originally on two Tesla P100 cards from 2016; this fork ports it to V100 / Volta (sm_70), see the "V100 / Volta Port" section below.**
 
-> **This needs two Tesla P100 16 GB cards. It does not run on anything else.** Two P40s? [Scream](https://github.com/Megla123/Scream-P100) has a build for your cards.
+> **The original build needs two Tesla P100 16 GB cards. This fork also runs on V100 / Volta (sm_70) — it is no longer P100-only.** Two P40s? [Scream](https://github.com/Megla123/Scream-P100) has a build for your cards.
 
 404 Engine is the Q4E engine of [Scream-P100](https://github.com/Megla123/Scream-P100) with its writing part rewritten for the P100. The model file stays the same, and so do the answers: at temperature 0 all 80 test answers match the original engine word for word.
+
+## V100 / Volta Port (This Fork)
+
+**strata-404-volta** ports the original P100 engine to NVIDIA V100 (Volta, sm_70). The only source change required was fixing two inline-asm instructions in `engine-q4e/src/q4e_rec.cuh` (`vote.any.pred` → `vote.sync.any.pred`, semantically identical in warp-converged loops). Build with:
+
+```bash
+ARCH=sm_70 Q4E_SASSFIX=0 bash engine-q4e/build.sh
+```
+
+`check.sh` is the upstream P100 pre-check and rejects V100 cards — on V100, build directly with the command above (driver 580, CUDA 12.x).
+
+**Production hardware:** 2× V100-16GB SXM2 (NVLink).
+
+**Measured performance (upstream speedtest protocol, 20 tasks, temp 0):**
+- **489.6 median tok/s** (+39% vs the 353 tok/s split-engine baseline)
+- **307 tok/s prose** through the server stack
+- **20/20 answers word-for-word identical** to the P100 build
+
+The P100 benchmarks, requirements, and documentation below are the original engine's record and remain accurate as historical reference. This fork runs on V100 / Volta and does not require P100 hardware.
 
 ## Speed
 
