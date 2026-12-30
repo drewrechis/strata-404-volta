@@ -1,5 +1,7 @@
 # q4e: our own engine for Qwen4-35B-A3B, one chat at a time or four at once
 
+> **Fork note (strata-404-volta):** This document describes the original P100 engine design and benchmarks. This fork ports q4e to V100 / Volta (`sm_70`) with a `vote.sync` fix in `q4e_rec.cuh`. See the README **V100 / Volta Port** section for fork-specific build instructions and performance numbers.
+
 [← back to the README](../README.md)
 
 > ⚠️ **Measured on one machine only** (two Tesla P100 16 GB). Reports are welcome.

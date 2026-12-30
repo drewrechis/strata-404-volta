@@ -27,6 +27,18 @@ The P100 benchmarks, requirements, and documentation below are the original engi
 
 ## Speed
 
+### This fork — V100 / Volta (2× V100-SXM2 16 GB, NVLink)
+
+| Metric | tok/s |
+|---|---|
+| Median (upstream speedtest, 20 tasks, temp 0) | **489.6** |
+| Prose (through server stack) | **307** |
+| vs. split-engine baseline (353 tok/s) | **+39%** |
+
+20/20 answers word-for-word identical to the P100 build.
+
+### Original P100 build (upstream)
+
 Two P100s, 175 W a card, one chat, temperature 0, through the server, tokens per second:
 
 | Test | 404 Engine |
@@ -48,7 +60,16 @@ Answers in the 80 tasks repeat part of the question, and edits copy most of the 
 
 The same 80 tasks on the same two cards: llama.cpp 45 (standard settings, 28 Dec 2026), Strata 0.1.74 96 (4 Dec), Scream's split engine 248, Scream's Q4E 268, 404 Engine 470. These projects keep improving, so look at their pages for today's numbers.
 
-## What you need
+## What you need (this fork — V100 / Volta)
+
+- Two NVIDIA Tesla V100 16 GB (SXM2 with NVLink, or PCIe with P2P)
+- NVIDIA driver 580 and CUDA 12.9 (tested configuration)
+- Linux x86-64, 64 GB of RAM, about 40 GB of free disk
+- gcc, CMake 3.22+, git, Python 3.10+
+
+> **Note:** `check.sh` is the original P100 pre-check and will reject V100 cards. Skip it for this fork — build directly (see Install).
+
+### Original P100 build (upstream)
 
 - Two Tesla P100 16 GB (PCIe), each ideally in a PCIe 3.0 x16 slot, with "Above 4G Decoding" on in the BIOS
 - P2P: the two cards must be able to reach each other's memory directly. `nvidia-smi topo -p2p r` should say `OK` between them. On a board with two CPUs, put both cards in slots of the same CPU.
@@ -59,9 +80,22 @@ The same 80 tasks on the same two cards: llama.cpp 45 (standard settings, 28 Dec
 
 ## Install
 
+### V100 / Volta build (this fork)
+
+```bash
+ARCH=sm_70 Q4E_SASSFIX=0 bash engine-q4e/build.sh   # build the engine for V100 (sm_70)
+bash setup.sh /data/qwen4-35b                       # downloads the server and the model (36 GB)
+python3 profile404.py /data/qwen4-35b               # writes the 404 Engine settings
+bash run.sh /data/qwen4-35b --config /data/qwen4-35b/profile-404.json
+```
+
+> **Skip `check.sh`** — it is the original P100 pre-check and will reject V100 GPUs. It is not required for this fork.
+
+### Original P100 build (upstream)
+
 ```bash
 bash check.sh                                    # checks cards, driver, CUDA, memory; stops if something is missing
-bash engine-q4e/build.sh                         # builds the engine
+bash engine-q4e/build.sh                         # defaults to ARCH=sm_60 (P100)
 bash setup.sh /data/qwen4-35b                    # downloads the server and the model (36 GB)
 python3 profile404.py /data/qwen4-35b            # writes the 404 Engine settings
 bash run.sh /data/qwen4-35b --config /data/qwen4-35b/profile-404.json
