@@ -1,0 +1,78 @@
+[05:00:44] confirmation bench start
+f9436e91e244b8cd2e62985378676145  /home/drewrechis/q4e-data/profile.json
+[05:00:44] W1 V0-baseline
+[05:03:23] W1 V0-baseline -> {"variant": "V0-baseline", "runs": [189.9, 192.0, 228.2], "median": 192.0, "prompt_tokens": 59590}
+[05:03:23] W1 V1-SELR1
+[05:05:05] W1 V1-SELR1 -> {"variant": "V1-SELR1", "runs": [225.7, 231.0, 227.1], "median": 227.1, "prompt_tokens": 59590}
+[05:05:05] W1 V2-SELDEEP4096
+[05:06:46] W1 V2-SELDEEP4096 -> {"variant": "V2-SELDEEP4096", "runs": [233.5, 242.0, 240.8], "median": 240.8, "prompt_tokens": 59590}
+[05:06:46] W1 V7-selfast
+[05:08:27] W1 V7-selfast -> {"variant": "V7-selfast", "runs": [234.1, 240.4, 241.4], "median": 240.4, "prompt_tokens": 59590}
+[05:08:27] W2 V1-SELR1
+[05:10:09] W2 V1-SELR1 -> {"variant": "V1-SELR1", "runs": [225.3, 239.3, 237.4], "median": 237.4, "prompt_tokens": 59590}
+[05:10:09] W2 V2-SELDEEP4096
+[05:11:50] W2 V2-SELDEEP4096 -> {"variant": "V2-SELDEEP4096", "runs": [227.7, 233.6, 240.1], "median": 233.6, "prompt_tokens": 59590}
+[05:11:50] W2 V7-selfast
+[05:13:31] W2 V7-selfast -> {"variant": "V7-selfast", "runs": [232.8, 235.7, 235.4], "median": 235.4, "prompt_tokens": 59590}
+[05:13:31] W2 V0-baseline
+[05:15:13] W2 V0-baseline -> {"variant": "V0-baseline", "runs": [223.4, 224.1, 231.4], "median": 224.1, "prompt_tokens": 59590}
+[05:15:13] W3 V2-SELDEEP4096
+[05:16:54] W3 V2-SELDEEP4096 -> {"variant": "V2-SELDEEP4096", "runs": [225.7, 241.5, 239.4], "median": 239.4, "prompt_tokens": 59590}
+[05:16:54] W3 V7-selfast
+[05:18:35] W3 V7-selfast -> {"variant": "V7-selfast", "runs": [230.6, 238.9, 238.0], "median": 238.0, "prompt_tokens": 59590}
+[05:18:35] W3 V0-baseline
+[05:20:22] W3 V0-baseline -> {"variant": "V0-baseline", "runs": [226.4, 231.9, 226.4], "median": 226.4, "prompt_tokens": 59590}
+[05:20:22] W3 V1-SELR1
+[05:22:03] W3 V1-SELR1 -> {"variant": "V1-SELR1", "runs": [234.7, 238.5, 236.7], "median": 236.7, "prompt_tokens": 59590}
+{
+ "baseline_median": 224.1,
+ "per_variant_medians": {
+  "V0-baseline": 224.1,
+  "V1-SELR1": 236.7,
+  "V2-SELDEEP4096": 239.4,
+  "V7-selfast": 238.0
+ },
+ "windows": {
+  "V0-baseline": [
+   192.0,
+   224.1,
+   226.4
+  ],
+  "V1-SELR1": [
+   227.1,
+   237.4,
+   236.7
+  ],
+  "V2-SELDEEP4096": [
+   240.8,
+   233.6,
+   239.4
+  ],
+  "V7-selfast": [
+   240.4,
+   235.4,
+   238.0
+  ]
+ },
+ "adopt": "V2-SELDEEP4096",
+ "gains": {
+  "V1-SELR1": {
+   "median": 236.7,
+   "gain_pct": 5.6,
+   "window_wins": "3/3"
+  },
+  "V2-SELDEEP4096": {
+   "median": 239.4,
+   "gain_pct": 6.8,
+   "window_wins": "3/3"
+  },
+  "V7-selfast": {
+   "median": 238.0,
+   "gain_pct": 6.2,
+   "window_wins": "3/3"
+  }
+ },
+ "adopt_env": "{\"Q4E_SEL_DEEP\": \"4096\"}"
+}
+[05:22:03] ADOPTING V2-SELDEEP4096 env={"Q4E_SEL_DEEP": "4096"}
+[05:23:16] ADOPTED and verified :8082=200

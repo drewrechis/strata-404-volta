@@ -50,3 +50,11 @@ Artifacts: `volta_bench.sh` (A/B swap-window runner), `volta-bench-20261231.json
 (per-variant results), `volta-bench.log`, `speedtest-v100-20261231.log`.
 
 > First pass = 2 runs/variant, temp 0, server-side predicted_per_second. Confound: run-2 always faster (prefix-cache warming), so >=3% candidates (V1 +3.4, V2 +5.0, V7 +6.9) need the interleaved median-of-3 confirmation pass before adoption. Runner: depth_confirm.sh.
+
+
+## Confirmation pass (interleaved median-of-3, 3 rotated windows)
+
+| 2026-12-31 | first pass (2 runs, 59,590 ctx) | V0-baseline 219.1 / V1-SELR1 226.6 / V2-SELDEEP4096 230.1 / V3-SELDEEP65536 214.9 / V4-IDXGRID224 222.0 / V5-idxpar 218.9 / V6-scorep 218.6 / V7-selfast 234.2 / V8-kvrows 218.4 | V7-selfast +6.9% candidate |
+| 2026-12-31 | confirmation (median-of-3 x 3 windows, order-rotated) | V0-baseline 224.1 / V1-SELR1 236.7 / V2-SELDEEP4096 239.4 / V7-selfast 238.0 | adopt=V2-SELDEEP4096 |
+
+Confirmation decision: {"baseline_median": 224.1, "per_variant_medians": {"V0-baseline": 224.1, "V1-SELR1": 236.7, "V2-SELDEEP4096": 239.4, "V7-selfast": 238.0}, "windows": {"V0-baseline": [192.0, 224.1, 226.4], "V1-SELR1": [227.1, 237.4, 236.7], "V2-SELDEEP4096": [240.8, 233.6, 239.4], "V7-selfast": [240.4, 235.4, 238.0]}, "adopt": "V2-SELDEEP4096", "gains": {"V1-SELR1": {"median": 236.7, "gain_pct": 5.6, "window_wins": "3/3"}, "V2-SELDEEP4096": {"median": 239.4, "gain_pct": 6.8, "window_wins": "3/3"}, "V7-selfast": {"median": 238.0, "gain_pct": 6.2, "window_wins": "3/3"}}, "adopt_env": "{\"Q4E_SEL_DEEP\": \"4096\"}"}
