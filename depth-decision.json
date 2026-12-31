@@ -1,0 +1,21 @@
+{
+ "pass": "first",
+ "baseline": 219.1,
+ "best": "V7-selfast",
+ "best_mean": 234.2,
+ "best_env": "{\"Q4E_ON_ADD\": \"selfast\", \"Q4E_SEL_DEEP\": \"2048\", \"Q4E_SEL_BOUND\": \"0\"}",
+ "gain_pct": 6.9,
+ "all": {
+  "V0-baseline": 219.1,
+  "V1-SELR1": 226.6,
+  "V2-SELDEEP4096": 230.1,
+  "V3-SELDEEP65536": 214.9,
+  "V4-IDXGRID224": 222.0,
+  "V5-idxpar": 218.9,
+  "V6-scorep": 218.6,
+  "V7-selfast": 234.2,
+  "V8-kvrows": 218.4
+ },
+ "adopt": null,
+ "note": "first pass; V7 +6.9% pending interleaved 3-run confirmation (prefix-cache warming confound: run2 always faster)"
+}
