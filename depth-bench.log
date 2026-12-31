@@ -1,0 +1,21 @@
+[04:27:13] depth bench start
+[04:27:14] prompt built: 240130 bytes
+[04:27:35] prompt_tokens ~ 49737
+[04:27:35] VARIANT V0-baseline env={}
+[04:30:32] VARIANT V0-baseline result: {"runs": [218.8, 219.3], "mean": 219.1, "prompt_tokens": 59590}
+[04:30:32] VARIANT V1-SELR1 env={"Q4E_SELR":"1"}
+[04:33:29] VARIANT V1-SELR1 result: {"runs": [226.7, 226.6], "mean": 226.6, "prompt_tokens": 59590}
+[04:33:29] VARIANT V2-SELDEEP4096 env={"Q4E_SEL_DEEP":"4096"}
+[04:35:08] VARIANT V2-SELDEEP4096 result: {"runs": [224.0, 236.2], "mean": 230.1, "prompt_tokens": 59590}
+[04:35:08] VARIANT V3-SELDEEP65536 env={"Q4E_SEL_DEEP":"65536"}
+[04:36:47] VARIANT V3-SELDEEP65536 result: {"runs": [204.5, 225.3], "mean": 214.9, "prompt_tokens": 59590}
+[04:36:47] VARIANT V4-IDXGRID224 env={"Q4E_IDX_GRID":"224"}
+[04:38:26] VARIANT V4-IDXGRID224 result: {"runs": [219.2, 224.8], "mean": 222.0, "prompt_tokens": 59590}
+[04:38:26] VARIANT V5-idxpar env={"Q4E_ON_ADD":"idxpar"}
+[04:40:05] VARIANT V5-idxpar result: {"runs": [212.8, 225.1], "mean": 218.9, "prompt_tokens": 59590}
+[04:40:05] VARIANT V6-scorep env={"Q4E_ON_ADD":"scorep"}
+[04:41:44] VARIANT V6-scorep result: {"runs": [216.1, 221.2], "mean": 218.6, "prompt_tokens": 59590}
+[04:41:44] VARIANT V7-selfast env={"Q4E_ON_ADD":"selfast","Q4E_SEL_DEEP":"2048","Q4E_SEL_BOUND":"0"}
+[04:43:22] VARIANT V7-selfast result: {"runs": [228.7, 239.8], "mean": 234.2, "prompt_tokens": 59590}
+[04:43:22] VARIANT V8-kvrows env={"Q4E_ON_ADD":"kvrows"}
+[04:45:01] VARIANT V8-kvrows result: {"runs": [213.4, 223.4], "mean": 218.4, "prompt_tokens": 59590}
