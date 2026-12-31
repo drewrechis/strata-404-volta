@@ -1,0 +1,3 @@
+{"variant":"V1-fastmath","status":"ok","client":{"runs": [290.8, 286.4, 295.5], "mean": 290.9},"engine":"generated in 1729 ms (296.1 tok/s);generated in 1756 ms (291.6 tok/s);generated in 1702 ms (300.9 tok/s);"}
+{"variant":"V2-spec5-lk6","status":"ok","client":{"runs": [296.4, 298.5, 296.7], "mean": 297.2},"engine":"generated in 1697 ms (301.8 tok/s);generated in 1685 ms (303.9 tok/s);generated in 1695 ms (302.1 tok/s);"}
+{"variant":"V3-spec9-lk2","status":"ok","client":{"runs": [296.7, 294.8, 295.0], "mean": 295.5},"engine":"generated in 1696 ms (301.9 tok/s);generated in 1864 ms (241.4 tok/s);generated in 1696 ms (301.8 tok/s);"}

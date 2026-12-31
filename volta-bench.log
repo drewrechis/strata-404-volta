@@ -1,0 +1,15 @@
+[04:10:05] volta bench start
+[04:10:05] orig binary md5=4b2adf9c0401b9a5c9cc03a64636cff3
+[04:10:05] waiting for build-fm/q4e ...
+[04:10:20] build-fm/q4e ready
+[04:10:20] VARIANT V1-fastmath: binary=q4e spec=7 lookup=4
+[04:11:42] VARIANT V1-fastmath result: {"runs": [290.8, 286.4, 295.5], "mean": 290.9} | engine: generated in 1729 ms (296.1 tok/s);generated in 1756 ms (291.6 tok/s);generated in 1702 ms (300.9 tok/s);
+[04:11:42] VARIANT V2-spec5-lk6: binary=q4e spec=5 lookup=6
+[04:13:04] VARIANT V2-spec5-lk6 result: {"runs": [296.4, 298.5, 296.7], "mean": 297.2} | engine: generated in 1697 ms (301.8 tok/s);generated in 1685 ms (303.9 tok/s);generated in 1695 ms (302.1 tok/s);
+[04:13:04] VARIANT V3-spec9-lk2: binary=q4e spec=9 lookup=2
+[04:14:46] VARIANT V3-spec9-lk2 result: {"runs": [296.7, 294.8, 295.0], "mean": 295.5} | engine: generated in 1696 ms (301.9 tok/s);generated in 1864 ms (241.4 tok/s);generated in 1696 ms (301.8 tok/s);
+[04:14:46] SUMMARY: V1-fastmath: 290.9 tok/s (-2%) | V2-spec5-lk6: 297.2 tok/s (+0%) | V3-spec9-lk2: 295.5 tok/s (-0%) (baseline 296.5)
+[04:14:46] SMS failed
+[04:14:46] volta bench complete
+[04:14:46] RESTORE: original binary + profile
+[04:16:00] RESTORE done, :8082=200
